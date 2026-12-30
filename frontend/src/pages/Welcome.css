@@ -96,6 +96,10 @@ html:has(.lp) { scroll-padding-top: 88px; }
 .lp-nav a:hover { color: var(--accent-text); }
 .lp-header-actions { display: flex; align-items: center; gap: 9px; }
 .lp-header-actions .theme-toggle { min-height: 38px; border-radius: 10px; }
+.lp-header-actions .lp-btn-sm { gap: 7px; white-space: nowrap; }
+.lp-header-actions .lp-video > svg:first-child { color: #ff4d4f; }
+.lp-drive { gap: 9px; }
+.lp-drive-mark { width: 18px; height: 18px; flex: 0 0 auto; }
 
 /* ---------- hero ---------- */
 .lp-hero {
@@ -343,6 +347,8 @@ html[data-theme="light"] .lp-hero {
   .lp-brand-sub { display: none; }
   .lp-brand-name { font-size: 11.5px; }
   .lp-header-actions { gap: 7px; }
+  .lp-header-actions .lp-video { width: 38px; min-width: 38px; padding: 0; }
+  .lp-video .lp-action-label, .lp-video .lp-action-arrow { display: none; }
   .lp-hero { padding: 40px 17px 28px; }
   .lp-cta-row .lp-btn { flex: 1 1 100%; }
   .lp-scroll { display: none; }

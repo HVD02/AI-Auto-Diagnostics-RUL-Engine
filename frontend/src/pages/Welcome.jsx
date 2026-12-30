@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Activity, ArrowDown, ArrowRight, ArrowUpRight, Brain, Database, HeartPulse, Info,
-  LineChart, Radar, ShieldCheck, Stethoscope, TrendingDown, Wrench,
+  Activity, ArrowDown, ArrowRight, ArrowUpRight, Brain, Database, ExternalLink, Github, HeartPulse, Info,
+  LineChart, Radar, ShieldCheck, Stethoscope, TrendingDown, Wrench, Youtube,
 } from "lucide-react";
 import { getHealth, getModelMetrics } from "../api";
 import ThemeToggle from "../components/ThemeToggle.jsx";
@@ -12,6 +12,8 @@ import "./Welcome.css";
 // Version label for the footer. Bump together with package.json at the final release.
 const APP_VERSION = "3.0.0";
 const REPO_URL = "https://github.com/HVD02/AI-Auto-Diagnostics-RUL-Engine";
+const TUTORIAL_URL = "https://youtu.be/RlVElkDiGvo";
+const PROJECT_DRIVE_URL = "https://drive.google.com/drive/folders/1ew7EK-FM3oHUj1lcrjpjLym9Si_C4hxX?usp=drive_link";
 
 const TAGS = ["Anomaly intelligence", "Explainable diagnosis", "RUL prognostics"];
 
@@ -141,12 +143,25 @@ export default function Welcome() {
           <div className="lp-header-actions">
             <ThemeToggle />
             <a
+              className="lp-btn lp-btn-outline lp-btn-sm lp-video"
+              href={TUTORIAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch the project tutorial on YouTube (opens in a new tab)"
+              title="Watch the project tutorial on YouTube"
+            >
+              <Youtube size={15} aria-hidden="true" />
+              <span className="lp-action-label">YouTube</span>
+              <ArrowUpRight className="lp-action-arrow" size={14} aria-hidden="true" />
+            </a>
+            <a
               className="lp-btn lp-btn-outline lp-btn-sm lp-gh"
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub repository (opens in a new tab)"
             >
+              <Github size={15} aria-hidden="true" />
               GitHub <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <Link to="/dashboard" className="lp-btn lp-btn-lime lp-btn-sm">
@@ -180,6 +195,21 @@ export default function Welcome() {
                 </Link>
                 <a href="#workflow" className="lp-btn lp-btn-outline">
                   Explore the platform <ArrowDown size={16} aria-hidden="true" />
+                </a>
+                <a
+                  href={PROJECT_DRIVE_URL}
+                  className="lp-btn lp-btn-outline lp-drive"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open project documentation and presentation folder in Google Drive (opens in a new tab)"
+                  title="Project documentation and presentation folder"
+                >
+                  <svg className="lp-drive-mark" viewBox="0 0 32 30" aria-hidden="true">
+                    <path fill="#00832D" d="M11 3h8l11 19h-8z" />
+                    <path fill="#0066DA" d="M11 3l4 7L6 27l-4-7z" />
+                    <path fill="#FFBA00" d="M6 20h24l-4 7H2z" />
+                  </svg>
+                  Project documents <ExternalLink size={15} aria-hidden="true" />
                 </a>
               </div>
               <ul className="lp-tags" aria-label="Highlights">
